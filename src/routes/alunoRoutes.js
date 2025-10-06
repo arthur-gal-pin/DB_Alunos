@@ -1,0 +1,8 @@
+const express = require('express')
+const app = express()
+const router = express.Router()
+const alunoController = require('../controllers/alunoController')
+router.get('/alunos', alunoController.buscarTodosAlunos);
+router.get("/alunos/id/:id", alunoController.buscarIdAluno);
+router.get("/alunos/nome/:nome", alunoController.buscarNomeAluno);
+module.exports = router 
