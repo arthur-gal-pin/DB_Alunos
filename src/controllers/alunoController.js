@@ -1,4 +1,5 @@
 const alunoModel = require('../models/alunoModel')
+
 const buscarTodosAlunos = async (req, res) => {
 
     try {
@@ -10,7 +11,7 @@ const buscarTodosAlunos = async (req, res) => {
     }
 }
 
-const buscarIdAluno = async (req, res) => {
+const buscarIdAluno = async (req, res) => { 
 
     try {
         const id = req.params.id;
@@ -33,10 +34,11 @@ const buscarIdAluno = async (req, res) => {
 const buscarNomeAluno = async (req, res) => {
 
     try {
-        const nome = req.params.nome;
+        let nome = req.params.nome;
+        nome = tratarNomeEntrada(nome);
 
         if(!nome || !isNaN(nome)){
-            res.status(400).json({message: "Forneça um ID válido."});
+            res.status(400).json({message: "Forneça um nome válido."});
         }
         const resultado = await alunoModel.selecionaNomeAluno(nome);
         res.status(200).json({ message: `Rota funcionando perfeitamente!`, dados: resultado })
@@ -47,5 +49,22 @@ const buscarNomeAluno = async (req, res) => {
     }
 }
 
+function tratarNomeEntrada(nome) {
+    if (!nome || typeof nome !== "string") return "";
 
-module.exports = { buscarIdAluno, buscarTodosAlunos, buscarNomeAluno }
+    // 1. Normaliza e remove acentos
+    let nomeTratado = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    // 2. Remove caracteres especiais (mantendo letras, números e espaço)
+    nomeTratado = nomeTratado.replace(/[^a-zA-Z0-9\s]/g, "");
+
+    // 3. Substitui múltiplos espaços por apenas um
+    nomeTratado = nomeTratado.replace(/\s+/g, " ");
+
+    // 4. Remove espaços extras no início e fim
+    nomeTratado = nomeTratado.trim();
+
+    return nomeTratado;
+}
+
+module.exports = { buscarIdAluno, buscarTodosAlunos, buscarNomeAluno}
