@@ -71,7 +71,8 @@ const buscarNomeAluno = async (req, res) => {
 const adicionarNovoAluno = async (req, res) => {
 
     try {
-        const { nome, matricula } = req.body;
+        const { nomeAntes, matricula } = req.body;
+        const nome = tratarNomeEntrada(nomeAntes);
 
         if (!nome || !isNaN(nome) || nome.length < 3) {
             return res.status(400).json({ message: "Forneça um Nome válido." });
@@ -92,4 +93,51 @@ const adicionarNovoAluno = async (req, res) => {
     }
 }
 
-module.exports = { buscarIdAluno, buscarTodosAlunos, buscarNomeAluno, adicionarNovoAluno }
+const atualizarAluno = async (req, res) => {
+
+    try {
+        const id = Number(req.params.id);
+        const { nomeNovo, matriculaNova } = req.body;
+        const nome = nomeNovo;
+        const numeroMatricula = Number(matriculaNova);
+        const idMax = await alunoModel.idMax();
+
+        if (!id || !Number.isInteger(id) || id > idMax) {
+            return res.status(400).json({ message: "Forneça um id válido," })
+        }
+
+        if (!nome || !isNaN(nome) || nome.length < 3) {
+            return res.status(400).json({ message: "Forneça um Nome válido." });
+        }
+
+        if (!matriculaNova || isNaN(numeroMatricula) || !Number.isInteger(numeroMatricula) || matriculaNova.toString().length !== 3) {
+            return res.status(400).json({ message: "Forneça um Número de Matrícula Válido." });
+        }
+
+        const resultado = await alunoModel.atualizarInformacoesAluno(nome, numeroMatricula, id);
+        return res.status(201).json({ message: 'Registro incluído com sucesso!', dados: resultado });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'ocorreu um erro no servidor', errorMessage: error.message });
+    }
+}
+
+const deletarAluno = async (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        const idMax = await alunoModel.idMax();
+        if (!id || !Number.isInteger(id) || id > idMax) {
+            return res.status(400).json({ message: "Forneça um id válido," });
+        }
+        
+        const resultado = await alunoModel.deletarRegistroAluno(id);
+        return res.status(200).json(({ message: 'Delete concluído com sucesso!', dados: resultado }));
+
+    } catch (error) {
+        res.status(500).json({ message: `Ocorreu um erro no servidor`, errorMessage: error.message });
+    }
+
+}
+
+module.exports = { buscarIdAluno, buscarTodosAlunos, buscarNomeAluno, adicionarNovoAluno, atualizarAluno, deletarAluno }

@@ -53,7 +53,7 @@ collection:
     meta:
       id: req_9d9be8c3fa094de088f1cb30e9511e9a
       created: 1760363793438
-      modified: 1760363890693
+      modified: 1760364710371
       isPrivate: false
       description: ""
       sortKey: -1760069137289.5
@@ -62,8 +62,8 @@ collection:
       mimeType: application/json
       text: |-
         {
-        	"nome": "Jonas",
-        	"matricula": 190
+        	"nome": "as",
+        	"matricula": 3
         }
     headers:
       - name: Content-Type
@@ -88,6 +88,57 @@ collection:
       description: ""
       sortKey: -1760216402695.75
     method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8081/alunos/atualizar/1
+    name: Atualizar um Registro
+    meta:
+      id: req_3b210838b5fd4b7ab1045e8a46754b27
+      created: 1760371032127
+      modified: 1760372312404
+      isPrivate: false
+      description: ""
+      sortKey: -1760069137189.5
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nomeNovo": "João da Silva",
+          "matriculaNova": 123
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8081/alunos/deletar/7
+    name: Deletar um campo
+    meta:
+      id: req_09c66207712f4a68b25b259dc3f2929b
+      created: 1760377668334
+      modified: 1760377757395
+      isPrivate: false
+      description: ""
+      sortKey: -1760377668334
+    method: DELETE
     headers:
       - name: User-Agent
         value: insomnia/11.6.1
