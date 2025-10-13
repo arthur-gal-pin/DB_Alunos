@@ -14,8 +14,9 @@ const buscarIdAluno = async (req, res) => {
 
     try {
         const id = req.params.id;
+        const idMaximo = await alunoModel.idMax();
 
-        if(!id || isNaN(id)){
+        if(!id || isNaN(id) || id > idMaximo){
             res.status(400).json({message: "Forneça um ID válido."});
         }
 
