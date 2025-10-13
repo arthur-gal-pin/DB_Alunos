@@ -24,5 +24,12 @@ const idMax = async () => {
     return rows[0].maximo;
 };
 
+const inserirAluno = async (nome, matricula) => {
+    const sql = `INSERT INTO alunos (nome, matricula) VALUES (?, ?);`;
+    const values = [nome, `MA${matricula}`];
+    const [rows] = await pool.query(sql, values);
+    return rows;
+};
 
-module.exports = { selecionaTodosAlunos, selecionaIdAluno, selecionaNomeAluno, idMax }
+
+module.exports = { selecionaTodosAlunos, selecionaIdAluno, selecionaNomeAluno, idMax, inserirAluno }

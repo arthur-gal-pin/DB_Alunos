@@ -1,0 +1,114 @@
+type: collection.insomnia.rest/5.0
+name: aula_persistência_1
+meta:
+  id: wrk_cbd4dd54a2284ed1bf8d7cced48e85f9
+  created: 1760363621155
+  modified: 1760363621155
+  description: ""
+collection:
+  - url: localhost:8081/alunos/id/1
+    name: Selecionar por ID
+    meta:
+      id: req_1227128f2f784a01bfaca76a836ee132
+      created: 1760363668102
+      modified: 1760363783682
+      isPrivate: false
+      description: ""
+      sortKey: -1760363668102
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8081/alunos
+    name: Selecionar Todos
+    meta:
+      id: req_edc01b920b4846b4a0f07317cf4e975d
+      created: 1760363672293
+      modified: 1760363697742
+      isPrivate: false
+      description: ""
+      sortKey: -1760363672293
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8081/alunos/adicionar/
+    name: Inserir um novo Aluno
+    meta:
+      id: req_9d9be8c3fa094de088f1cb30e9511e9a
+      created: 1760363793438
+      modified: 1760363890693
+      isPrivate: false
+      description: ""
+      sortKey: -1760069137289.5
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"nome": "Jonas",
+        	"matricula": 190
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8081/alunos/nome/Arthur
+    name: Selecionar por Nome
+    meta:
+      id: req_7238b926a46246a1b5bbdd347e9813f8
+      created: 1760363920194
+      modified: 1760363931886
+      isPrivate: false
+      description: ""
+      sortKey: -1760216402695.75
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_7edce07803393e1a54d930aa926ef26baca2dc26
+    created: 1760363621173
+    modified: 1760363621173
+environments:
+  name: Base Environment
+  meta:
+    id: env_7edce07803393e1a54d930aa926ef26baca2dc26
+    created: 1760363621164
+    modified: 1760363621164
+    isPrivate: false
